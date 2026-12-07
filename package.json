@@ -1,0 +1,10 @@
+{
+  "name": "santacheeks-store-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private, buildless storefront prototype. No live checkout or customer data collection.",
+  "scripts": {
+    "check": "node --check dist/app.js",
+    "dev": "node preview-server.mjs"
+  }
+}

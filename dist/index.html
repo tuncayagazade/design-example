@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4d3a">
+  <meta name="description" content="A playful, interactive storefront concept featuring a cheeky Santa tissue holder.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Cheeky Santa Tissue Holder · SantaCheeks</title>
+  <meta property="og:site_name" content="SantaCheeks">
+  <meta property="og:title" content="Cheeky Santa Tissue Holder · SantaCheeks">
+  <meta property="og:description" content="A playful, interactive storefront concept featuring a cheeky Santa tissue holder.">
+  <meta property="og:type" content="product">
+  <meta property="og:image:alt" content="Plush Santa tissue holder hanging from a car headrest">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="assets/favicon.webp" type="image/webp" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/bagel-fat-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/santa-back-empty.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SantaCheeks, back to top">
+      <img class="brand__mark" src="assets/logo-mark.webp" width="115" height="180" alt="">
+      <img class="brand__word" src="assets/logo-word.webp" width="560" height="102" alt="">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#turn">How it works</a>
+      <a href="#hangs">Where it hangs</a>
+      <a href="#size">Size</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="menu-toggle" type="button" popovertarget="mobile-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+      </button>
+      <button class="bag-button" id="open-bag" type="button" aria-label="Open bag, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-button__count" id="bag-count">0</span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" popover aria-label="Main">
+      <a href="#turn">How it works</a>
+      <a href="#hangs">Where it hangs</a>
+      <a href="#size">Size</a>
+      <a href="#refill">Refilling</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero: the playable dispenser -->
+    <section class="hero theme-spruce" id="top" data-hero aria-labelledby="hero-title">
+      <div class="hero__wipe" aria-hidden="true"></div>
+      <div class="hero__snow" aria-hidden="true"></div>
+
+      <h1 class="hero__title" id="hero-title"><span>Tissues,</span> <span>served</span> <span>from</span> <span>behind.</span></h1>
+      <p class="hero__lead">Meet the Cheeky Santa tissue holder: a playful plush concept that hangs in your car or at home and hands out tissues from the back.</p>
+      <div class="hero__buy">
+        <p class="price"><span data-unit-price>Concept</span></p>
+        <button class="btn btn--cta" type="button" id="add-to-bag" data-add>
+          <span>Add to bag</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="hero__note">Design concept only. Explore the interactive storefront; nothing is for sale.</p>
+      <ul class="facts" aria-label="Key facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Festive fun</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a3 3 0 0 1 6 0c0 2.4-3 2.4-3 5.4V11"/><path d="M4 20c0-4.4 4-9 9-9s8 4.6 8 9Z"/></svg>Hangs anywhere</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4z"/><path d="M8 11c0-3 1.6-5.4 4-7 2.4 1.6 4 4 4 7"/></svg>Refills underneath</li>
+      </ul>
+
+      <div class="hero__stage">
+        <div class="hang" data-hang>
+          <div class="halo" aria-hidden="true">
+            <svg class="halo__ring" viewBox="0 0 500 500">
+              <path id="halo-path" d="M250 250m-224 0a224 224 0 1 1 448 0a224 224 0 1 1-448 0"/>
+              <text><textPath href="#halo-path" textLength="1392" lengthAdjust="spacing">Pull gently • He doesn’t mind • Pull gently • He doesn’t mind • Pull gently • He doesn’t mind •</textPath></text>
+            </svg>
+          </div>
+          <div class="hang__body">
+            <img class="hang__img" src="assets/santa-back-empty.webp" width="690" height="1240" alt="Cheeky Santa hanging by his candy-cane loop, seen from behind, with the tissue slot in the back of his trousers" fetchpriority="high" draggable="false">
+          </div>
+          <span class="hang__peg" aria-hidden="true"></span>
+        </div>
+        <p class="slip" id="slip"><span id="slip-text" aria-live="polite">Go on. Pull one.</span>
+          <svg class="slip__arrow" viewBox="0 0 80 60" aria-hidden="true"><path d="M4 8c22-6 50 2 62 34"/><path d="M52 36l15 8 5-17"/></svg>
+        </p>
+        <p class="pulls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1.5 9 2.5 9-6-3-6 3 2.5-9Z"/></svg><span class="pulls__n" id="pull-count">0</span><span>pulled</span></p>
+      </div>
+
+      <canvas class="hero__cloth" id="cloth" aria-hidden="true"></canvas>
+      <button class="pull-handle" id="pull-handle" type="button" aria-label="Pull a tissue out of Santa"></button>
+    </section>
+
+    <!-- 2. Ribbon -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track" data-marquee>
+        <span>Pull gently</span><i></i><span>He doesn’t mind</span><i></i><span>Bless you</span><i></i>
+      </div>
+    </div>
+
+    <!-- 3. Turnaround -->
+    <section class="turn" id="turn" aria-labelledby="turn-title" data-turn>
+      <div class="turn__sticky">
+        <h2 class="turn__title" id="turn-title">
+          <span class="turn__line turn__line--a">He looks innocent.</span>
+          <span class="turn__line turn__line--b">Turn him around.</span>
+        </h2>
+        <div class="turn__stage" data-spin>
+          <div class="turn__table" aria-hidden="true"><span class="turn__dot"></span></div>
+          <div class="turn__frames">
+            <img class="turn__frame is-active" src="assets/santa-front.webp" width="437" height="758" alt="Front view" loading="lazy" draggable="false">
+            <img class="turn__frame" src="assets/santa-quarter.webp" width="437" height="758" alt="Three-quarter view" loading="lazy" draggable="false">
+            <img class="turn__frame" src="assets/santa-side.webp" width="437" height="758" alt="Side view" loading="lazy" draggable="false">
+            <img class="turn__frame" src="assets/santa-back.webp" width="437" height="758" alt="Back view with a tissue showing" loading="lazy" draggable="false">
+            <img class="turn__frame turn__frame--flip" src="assets/santa-side.webp" width="437" height="758" alt="Other side view" loading="lazy" draggable="false">
+            <img class="turn__frame turn__frame--flip" src="assets/santa-quarter.webp" width="437" height="758" alt="Other three-quarter view" loading="lazy" draggable="false">
+          </div>
+        </div>
+        <div class="turn__foot">
+          <p class="turn__caption" id="turn-caption" aria-live="polite">All beard and good intentions.</p>
+          <button class="chip-btn" type="button" id="turn-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>
+            <span>Turn him</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Where it hangs -->
+    <section class="hangs sheet" id="hangs" aria-labelledby="hangs-title">
+      <div class="section-head" data-reveal>
+        <h2 id="hangs-title">Hangs where the sniffles are.</h2>
+        <p>One loop on his hat. Anything he can hook onto is home.</p>
+      </div>
+      <ul class="rail places" data-parallax>
+        <li class="place" data-reveal>
+          <figure class="place__photo"><img src="assets/scene-car.webp" width="1024" height="1536" alt="Santa hanging from a car headrest, a hand pulling a tissue" loading="lazy"></figure>
+          <h3>Car headrest</h3>
+          <p>Loop over a headrest post. Back-seat sniffles, sorted.</p>
+        </li>
+        <li class="place" data-reveal>
+          <figure class="place__photo"><img src="assets/scene-wall.webp" width="1024" height="1536" alt="Santa hanging from a wall hook in a hallway" loading="lazy"></figure>
+          <h3>Wall hook</h3>
+          <p>A hallway hook turns him into decoration.</p>
+        </li>
+        <li class="place" data-reveal>
+          <figure class="place__photo"><img src="assets/scene-door.webp" width="1024" height="1536" alt="Santa hanging from a door handle" loading="lazy"></figure>
+          <h3>Door handle</h3>
+          <p>On the way out, grab one from behind.</p>
+        </li>
+        <li class="place" data-reveal>
+          <figure class="place__photo"><img src="assets/scene-table.webp" width="1024" height="1536" alt="Santa standing on a coffee table in a living room" loading="lazy"></figure>
+          <h3>Coffee table</h3>
+          <p>He stands too. Guests will ask.</p>
+        </li>
+      </ul>
+      <p class="render-note">Portfolio concept · Images are illustrative renders.</p>
+    </section>
+
+    <!-- 5. Size and parts -->
+    <section class="anatomy sheet" id="size" aria-labelledby="size-title">
+      <div class="anatomy__copy" data-reveal>
+        <h2 id="size-title">A little Christmas cheer.</h2>
+        <p>Big enough to notice, small enough for the back seat.</p>
+        <p class="anatomy__sum">1 loop. Plenty of cheek.</p>
+      </div>
+      <figure class="anatomy__figure" data-reveal data-measure>
+        <div class="ruler" aria-hidden="true">
+          <span class="ruler__bar"></span>
+          <span class="ruler__mark ruler__mark--top">✦</span>
+          <span class="ruler__mark ruler__mark--mid">✦</span>
+          <span class="ruler__mark ruler__mark--bottom">✦</span>
+        </div>
+        <div class="anatomy__santa">
+          <img src="assets/santa-back.webp" width="437" height="758" alt="Santa from behind, about Festive fun, with four numbered parts" loading="lazy">
+          <span class="spot spot--1" data-spot="0" aria-hidden="true">1</span>
+          <span class="spot spot--2" data-spot="1" aria-hidden="true">2</span>
+          <span class="spot spot--3" data-spot="2" aria-hidden="true">3</span>
+          <span class="spot spot--4" data-spot="3" aria-hidden="true">4</span>
+        </div>
+        <div class="pack">
+          <div class="pack__box" aria-hidden="true"><span class="pack__sheet"></span></div>
+          <figcaption>Pocket tissue pack, shown for illustration</figcaption>
+        </div>
+      </figure>
+      <ol class="parts" data-reveal>
+        <li data-part="0"><strong>Candy-cane hanging loop</strong><span>Hooks over a headrest post, handle or hook.</span></li>
+        <li data-part="1"><strong>Soft plush shell</strong><span>Velvety red suit, fluffy white trim.</span></li>
+        <li data-part="2"><strong>PP cotton filling</strong><span>Keeps his shape season after season.</span></li>
+        <li data-part="3"><strong>Refill closure underneath</strong><span>The tissue comes out the back. No batteries, no electronics.</span></li>
+      </ol>
+    </section>
+
+    <!-- 6. Refill -->
+    <section class="refill sheet" id="refill" aria-labelledby="refill-title">
+      <div class="section-head" data-reveal>
+        <h2 id="refill-title">Refills in seconds.</h2>
+        <p>No box to fight with. Three moves and he’s loaded.</p>
+      </div>
+      <ol class="rail steps">
+        <li class="step" data-reveal>
+          <figure class="step__photo"><img src="assets/refill-1.webp" width="900" height="900" alt="Hands opening the closure underneath Santa" loading="lazy"></figure>
+          <span class="step__n" aria-hidden="true">1</span>
+          <h3>Open underneath</h3>
+          <p>Undo the closure at the bottom.</p>
+        </li>
+        <li class="step" data-reveal>
+          <figure class="step__photo"><img src="assets/refill-2.webp" width="900" height="900" alt="Hands sliding a pocket pack of tissues inside" loading="lazy"></figure>
+          <span class="step__n" aria-hidden="true">2</span>
+          <h3>Drop in a pack</h3>
+          <p>Slide in a pocket pack of tissues.</p>
+        </li>
+        <li class="step" data-reveal>
+          <figure class="step__photo"><img src="assets/refill-3.webp" width="900" height="900" alt="A hand pulling a tissue from the back of Santa" loading="lazy"></figure>
+          <span class="step__n" aria-hidden="true">3</span>
+          <h3>Pull from the back</h3>
+          <p>Feed the first tissue through. Done.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="faq sheet" id="faq" aria-labelledby="faq-title">
+      <div class="section-head" data-reveal>
+        <h2 id="faq-title">Good to know</h2>
+        <p>A few details about this playful design concept.</p>
+      </div>
+      <div class="faq__list" data-reveal>
+        <details name="faq">
+          <summary>How big is he?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>This is an illustrative concept; the dimensions are not product specifications.</p></div>
+        </details>
+        <details name="faq">
+          <summary>What is he made of?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>A soft plush outside with PP cotton filling, a candy-cane loop on the hat and a refill closure underneath. No batteries, no electronics.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Does he fit my car?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>He hangs by a loop on his hat, so any headrest with metal posts works. No headrest posts? Try a grab handle, a door handle or a hook.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Are tissues included?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>This is a design concept, so there is no product or order.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Can I wash him?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>There is no physical product associated with this design concept.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Where do you deliver?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>This is a portfolio concept; no delivery service is offered.</p></div>
+        </details>
+        <details name="faq">
+          <summary>When can I order?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq__body"><p>This is an interactive design concept, so orders and checkout are unavailable.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. Final CTA -->
+    <section class="final sheet" id="final" aria-labelledby="final-title">
+      <div class="final__swing" data-swing aria-hidden="true">
+        <span class="final__string"></span>
+        <img src="assets/santa-front.webp" width="437" height="758" alt="" loading="lazy" draggable="false">
+      </div>
+      <h2 class="final__title" id="final-title">Give Santa a lift.</h2>
+      <div class="final__buy">
+        <p class="price" data-unit-price>Concept</p>
+        <button class="btn btn--cream" type="button" data-add data-magnetic>
+          <span>Add to bag</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="#top" aria-label="SantaCheeks, back to top"><img src="assets/logo-full-dark.webp" width="266" height="280" alt="" loading="lazy"></a>
+    <nav class="site-footer__links" aria-label="Store information">
+      <button type="button" data-policy="shipping">Delivery &amp; returns</button>
+      <button type="button" data-policy="privacy">Privacy</button>
+      <button type="button" data-policy="contact">Contact</button>
+    </nav>
+    <p class="site-footer__copy">© <span id="year">2026</span> SantaCheeks. Portfolio concept · Images are illustrative renders.</p>
+  </footer>
+
+  <div class="sticky-buy" id="sticky-buy" aria-hidden="true">
+    <span class="sticky-buy__thumb" aria-hidden="true"><img src="assets/santa-front.webp" width="437" height="758" alt="" loading="lazy"></span>
+    <div class="sticky-buy__info"><span>Cheeky Santa</span><strong data-unit-price>Concept</strong></div>
+    <button class="btn btn--ink btn--small" type="button" data-add tabindex="-1">Add to bag</button>
+  </div>
+
+  <div class="sr-only" role="status" aria-live="polite" id="live-status"></div>
+
+  <dialog id="bag-dialog" class="drawer" aria-labelledby="bag-title">
+    <div class="dialog-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="bag-empty" id="bag-empty">
+      <img src="assets/santa-back.webp" width="437" height="758" alt="" loading="lazy">
+      <p class="bag-empty__title">Santa’s not in here yet.</p>
+      <p>He’s waiting on the shelf, tissue at the ready.</p>
+      <button class="btn btn--ink btn--wide" type="button" data-close>Keep browsing</button>
+    </div>
+    <div class="bag-filled" id="bag-filled" hidden>
+      <div class="line-item">
+        <div class="line-item__img"><img src="assets/santa-back.webp" width="437" height="758" alt=""></div>
+        <div class="line-item__info">
+          <h3>Cheeky Santa Tissue Holder</h3>
+          <p>Storefront concept</p>
+          <div class="line-item__row">
+            <div class="stepper" role="group" aria-label="Quantity in bag">
+              <button type="button" id="bag-minus" aria-label="Decrease quantity in bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+              <span id="bag-qty" aria-live="polite">1</span>
+              <button type="button" id="bag-plus" aria-label="Increase quantity in bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+            </div>
+            <strong id="bag-line">Concept</strong>
+          </div>
+          <button class="text-btn" type="button" id="bag-remove">Remove</button>
+        </div>
+      </div>
+      <div class="bag-summary">
+        <div class="bag-summary__row"><span>Status</span><strong id="bag-subtotal">Concept</strong></div>
+        <p>This bag is part of the interactive design demo.</p>
+        <button class="btn btn--cran btn--wide" type="button" id="checkout">Checkout</button>
+        <p class="bag-summary__note" id="checkout-note">This is a design demo. No orders or payments are accepted.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="policy-dialog" class="modal" aria-labelledby="policy-title">
+    <div class="dialog-head">
+      <h2 id="policy-title">Store information</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="modal__body" id="policy-content"></div>
+  </dialog>
+</body>
+</html>
